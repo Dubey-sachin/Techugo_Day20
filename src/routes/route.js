@@ -1,11 +1,22 @@
 import express from 'express';
-import { testplan,checkoutSession, stripeWebhook } from '../controllers/stripeController.js';
+import { checkoutSession, stripeWebhook, createUpgradeCheckout } from '../controllers/stripeController.js';
 import { authMiddleware } from '../middleware/authMiddleware.js';
 
 const router=express.Router();
 
-router.post('/test-plan',testplan);
+
 router.post('/create-checkout-session',authMiddleware,checkoutSession)
+// router.post(
+//   "/cancel",
+//   authMiddleware,
+//   cancelSubscription
+// );
+
+router.post(
+ "/upgrade-checkout",
+ authMiddleware,
+ createUpgradeCheckout
+);
 
 router.post(
   "/webhook",
@@ -13,12 +24,6 @@ router.post(
   stripeWebhook
 );
 
-router.get("/success", (req, res) => {
-  res.send("Payment Successful");
-});
 
-router.get("/cancel", (req, res) => {
-  res.send("Payment Cancelled");
-});
 
 export default router

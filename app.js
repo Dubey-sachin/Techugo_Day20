@@ -20,6 +20,12 @@ app.use(express.json());
 
 app.use('/auth',authRouter);
 app.use('/stripe',router);
+app.get("/success", (req, res) => {
+  res.send("Payment Successful");
+});
+app.get("/cancel", (req, res) => {
+  res.send("Payment Cancelled");
+});
 
 app.get("/", (req, res) => {
   res.send("Server is running");
