@@ -1,5 +1,5 @@
 import express from 'express';
-import { checkoutSession, stripeWebhook, createUpgradeCheckout } from '../controllers/stripeController.js';
+import { checkoutSession, stripeWebhook } from '../controllers/stripeController.js';
 import { authMiddleware } from '../middleware/authMiddleware.js';
 
 const router=express.Router();
@@ -12,11 +12,11 @@ router.post('/create-checkout-session',authMiddleware,checkoutSession)
 //   cancelSubscription
 // );
 
-router.post(
- "/upgrade-checkout",
- authMiddleware,
- createUpgradeCheckout
-);
+// router.post(
+//  "/upgrade-checkout",
+//  authMiddleware,
+//  createUpgradeCheckout
+// );
 
 router.post(
   "/webhook",
